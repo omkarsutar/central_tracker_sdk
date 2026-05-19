@@ -1,0 +1,11 @@
+name: central_tracker_sdk
+description: Custom multi-app installation attribution tracking module for Supabase.
+version: 1.0.0
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  play_install_referrer: ^0.5.0
+  shared_preferences: ^2.2.0

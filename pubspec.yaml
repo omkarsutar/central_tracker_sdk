@@ -1,6 +1,6 @@
 name: central_tracker_sdk
-description: Custom multi-app installation attribution tracking module for Supabase.
-version: 1.0.0
+description: Robust dual-slot installation and multi-touch attribution tracking SDK module.
+version: 1.1.0 # ◄ Bump from 1.0.0 to 1.1.0 to mark the architectural update
 environment:
   sdk: ">=3.0.0 <4.0.0"
 dependencies:

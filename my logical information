@@ -1,3 +1,56 @@
+ASKED : The most professional way is to update your GitHub SDK with the code from copyof_central_tracker_sdk.dart, increment your version to v1.2.0, and update your pubspec.yaml to use that new version. explain me how to do this and also how to tag 
+
+AI : This is a great professional habit to develop. Since your SDK is a separate project on GitHub, follow these exact steps to release your new attribution-optimized version:
+
+### Part 1: Update the SDK Repository
+1.  **Open your SDK Project folder** (the one that belongs to `omkarsutar/central_tracker_sdk.git`).
+2.  **Apply the Code**: Replace the logic in your SDK's main file (usually `lib/central_tracker_sdk.dart`) with the code I prepared in [copyof_central_tracker_sdk.dart](file:///e:/NumeroAppClientSide/main%20branch/mainBranchNumeroAppClientSide/copyof_central_tracker_sdk.dart).
+3.  **Update Version**: Open the `pubspec.yaml` file **inside the SDK project** and change the version line:
+    ```yaml
+    version: 1.2.0 # Update from 1.1.0 to 1.2.0
+    ```
+
+### Part 2: Commit and Tag on GitHub
+Run these commands inside your **SDK project folder**:
+```bash
+# 1. Stage the changes
+git add .
+
+# 2. Commit with a clear message
+git commit -m "feat: add deep-link attribution support and web compatibility"
+
+# 3. Create a version tag
+git tag v1.2.0
+
+# 4. Push the code and the new tag to GitHub
+git push origin main
+git push origin v1.2.0
+```
+
+### Part 3: Update your Main App
+Now, go back to your **Main App project** and update its `pubspec.yaml`:
+1.  **Change the reference**:
+    ```yaml
+    central_tracker_sdk:
+      git:
+        url: https://github.com/omkarsutar/central_tracker_sdk.git
+        ref: v1.2.0  # ◄ Update this to your new tag
+    ```
+2.  **Refresh Dependencies**:
+    ```powershell
+    flutter pub get
+    ```
+
+### Part 4: Final Test
+To ensure the old "Organic" data doesn't interfere with your test:
+1.  **Uninstall** the previous version from your phone.
+2.  Run the deep link command:
+    ```powershell
+    adb shell am start -a android.intent.action.VIEW -d "com.numeroshastra.client://login-callback?utm_source=meta_ads&utm_medium=cpc&utm_campaign=launch_2026"
+    ```
+
+**Result**: Your app will now pull the **v1.2.0** code from GitHub, which contains the deep-link parser, and you will see `meta_ads` in your Razorpay/Tracking logs immediately!
+
 ASKED : consider one thing that CentralTrackerSDK is the project created by me only and hosted on github. then i am importing this sdk in this project. so if you want to change any code in that file i have provide clone of that file named copyof_central_tracker_sdk.dart. you can change in that file directly if you want any changes. i dont want to clutter this project with tracking specific code. 
 
 AI : Viewed copyof_central_tracker_sdk.dart:1-112

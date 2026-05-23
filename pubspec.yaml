@@ -1,6 +1,6 @@
 name: central_tracker_sdk
 description: Robust dual-slot installation and multi-touch attribution tracking SDK module.
-version: 1.1.0 # ◄ Bump from 1.0.0 to 1.1.0 to mark the architectural update
+version: 1.2.0 # Update from 1.1.0 to 1.2.0
 environment:
   sdk: ">=3.0.0 <4.0.0"
 dependencies:
